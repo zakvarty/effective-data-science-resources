@@ -84,19 +84,20 @@ library("magrittr")
 
 Visiting the R for Data Science webpage and scrolling down we find the review summaries giving the percentage of reviewers in each category.
 
-![](images-2024/amazon-screenshot-1.png)
+![](images-2025/amazon-screenshot-1.png)
 
 Using the httr selector gadget we can identify that the elements we want to scrape are given by
 
 <!--`.a-nowrap .a-link-normal`--> <!--Amazon HTML changed 2023-2024-->
-`.a-text-right .a-link-normal`
+<!-- `.a-text-right .a-link-normal`-->
+`#histogramTable .aok-nowrap`
 
-![](images-2024/amazon-screenshot-2.png)
+![](images-2025/amazon-screenshot-2.png)
 
 We first scrape the entire page. 
 
 ```{r}
-r4ds_url <- "https://www.amazon.com/dp/1491910399/"
+r4ds_url <- "https://www.amazon.co.uk/dp/1491910399/"
 r4ds_html <- rvest::read_html(r4ds_url)
 ```
 
@@ -109,17 +110,19 @@ Then we can use Rvest functions to extract the elements that we care about from 
 
 ```{r}
 data_strings <- r4ds_html %>% 
-  rvest::html_elements(".a-text-right .a-link-normal") %>%
+  #rvest::html_elements(".a-text-right .a-link-normal") %>% # 2024
+  rvest::html_elements("#histogramTable .a-text-right") %>% 
   rvest::html_text2()
 
 data_strings
 ```
 
-Finally, we want to drop the percentage sign from each element of the vector and convert this to a vector of integers, rather than strings.
+We want to keep only the first string, splitting it at each percentage sign and retaining only the first five entries. To make this easier to work with we convert this to a vector of integers, rather than strings.
 
 ```{r}
-data_values_as_character <- stringr::str_sub(data_strings, start = 1, end = -2)
-data_values <- as.integer(data_values_as_character)
+data_string <- data_strings[1]
+data_values_as_character <- stringr::str_split_1(data_string, pattern = "%")
+data_values <- as.integer(data_values_as_character)[1:5]
 data_values
 ``` 
 
@@ -129,9 +132,9 @@ Similarly, we can scrape the number of reviews using the selectors
 
 `.averageStarRatingNumerical .a-color-secondary` 
 
-![](images-2024/amazon-screenshot-3.png)
+![](images-2025/amazon-screenshot-3.png)
 
-We extract the text element in the same way as before. 
+We extract the text element in the same way as before. (We actually don't need to be as specific as the selector gadget suggests)
 
 ```{r}
 r4ds_review_count <- r4ds_html %>% 
@@ -193,11 +196,13 @@ get_amazon_reviews <- function(product_name, url){
   
   # Extract percentage receiving each number of stars
   review_percentages <- product_html %>% 
-  rvest::html_elements(".a-text-right .a-link-normal") %>%  # extract information 
-  rvest::html_text2() %>%                               # convert to text
-  stringr::str_sub(start = 1, end = -2) %>%             # remove "%" from string
-  as.integer()                                          # convert to integer
+  rvest::html_elements("#histogramTable .a-text-right") %>%  
+  rvest::html_text2()                                       
   
+  review_percentages <- review_percentages[1]
+  review_percentages <- stringr::str_split_1(review_percentages, pattern =  "%")
+  review_percentages <- as.integer(review_percentages)[1:5]
+
   # Extract total number of reviews 
   review_count <- product_html %>% 
   rvest::html_elements(".averageStarRatingNumerical .a-color-secondary") %>% 
@@ -233,12 +238,16 @@ This function is doing a lot, let's move some of the stages out to helper functi
 We will have one function to extract the review percentages from the scraped html. 
 
 ```{r}
-extract_review_percentages <- function(scraped_html, css_selector = ".a-text-right .a-link-normal"){
-  scraped_html %>% 
+extract_review_percentages <- function(scraped_html, css_selector = "#histogramTable .a-text-right"){
+  review_percentages <- scraped_html %>% 
   rvest::html_elements(css_selector) %>%                # extract information
-  rvest::html_text2() %>%                               # convert to text
-  stringr::str_sub(start = 1, end = -2) %>%             # remove "%" from string
-  as.integer()     
+  rvest::html_text2()                                   # convert to text
+  
+  review_percentages <- review_percentages[1]           # format as integer vector
+  review_percentages <- stringr::str_split_1(review_percentages, pattern =  "%")
+  review_percentages <- as.integer(review_percentages)[1:5]  
+  
+  return(review_percentages)
 }
 ```
 
@@ -248,7 +257,7 @@ A second function to extract the review count from the scraped html.
 ```{r}
 extract_review_count <- function(scraped_html, css_selector = ".averageStarRatingNumerical .a-color-secondary"){
   scraped_html %>% 
-  rvest::html_elements(".averageStarRatingNumerical .a-color-secondary") %>% 
+  rvest::html_elements(css_selector) %>% 
   rvest::html_text2() %>% 
   stringr::str_sub(start = 1, end = -16) %>% 
   stringr::str_split_1(",") %>% 
@@ -302,11 +311,11 @@ get_amazon_reviews("R4DS", url = r4ds_url)
 We can also try it with the ggplot2 book 
 
 ```{r}
-ggplot2_url <- "https://www.amazon.com/dp/331924275X"
+ggplot2_url <- "https://www.amazon.co.uk/dp/331924275X"
 get_amazon_reviews("ggplot2", url = ggplot2_url)
 ``` 
 
-![](images-2024/amazon-screenshot-4-ggplot2-reviews.png)   
+![](images-2025/amazon-screenshot-4-ggplot2-reviews.png)   
 
 Hooray! It works! How about the R packages? 
 
@@ -317,9 +326,9 @@ get_amazon_reviews("R packages", url = r_packages_url)
 
 Once again, this has worked out. 
 
-![](images-2024/amazon-screenshot-5-r-packages-reviews.png)
+![](images-2025/amazon-screenshot-5-r-packages-reviews.png)
 
-
+<!-- 
 But those `NA` values worry me. Let's take a look at where they are coming from. 
 
 ```{r}
@@ -338,7 +347,7 @@ To get an empty star category, we can maximise our chances by looking at product
 
 It took a bit of digging (lots of books received only 5-star and 4-star reviews) to find [Vector Calculus](https://www.amazon.co.uk/dp/3540761802) which, _at the time of writing_ has no 2-star reviews. 
 
-![](images-2024/amazon-screenshot-6-vector-calc.png)
+![](images-2025/amazon-screenshot-6-vector-calc.png)
 ![](images-2024/amazon-screenshot-7-vector-calc-reviews.png)
 
 
@@ -401,6 +410,7 @@ get_amazon_reviews(product_name = "ggplot2", url = ggplot2_url)
 
 ----
 
+-->
 
 ## Discussion 
 
@@ -409,3 +419,10 @@ get_amazon_reviews(product_name = "ggplot2", url = ggplot2_url)
 - What was easy, what was difficult? 
 
 - How could we formalise and automate this testing workflow? What might be make this difficult?
+
+## Bonus: Historical Aside 
+
+In previous implementations of Amazon's website styling, we had to worry about 
+missing values in our rating percentages. 
+
+Check out the 2024 version of this walk-through to see how we handled those.

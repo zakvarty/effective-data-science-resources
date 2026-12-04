@@ -83,11 +83,13 @@ countdown::countdown(8)
 ```
 
 
-# Break! Have ten minuts of hard-earned rest.
+# Break! Have ten minutes of hard-earned rest.
 
 > Help me to make this module better: 
 > 
-> www.menti.com   `54 08 92 6`
+> https://www.menti.com/alto9quoay4w
+>
+> www.menti.com   `7146 5328`
 
 
 ```{r}
@@ -99,11 +101,11 @@ countdown::countdown(10)
 
 Wrangle, explore and visualise! Work alone or in small groups to complete this week's Tidy Tuesday challenge for yourself.
 
-![](images/2024-groundhog-data.png){border="5px solid"}
+![](images/2025-water-security-data.png){border="5px solid"}
 
 ## Getting the data {.smaller}
 
-`https://github.com/rfordatascience/tidytuesday/tree/master/data/2024/2024-01-30`
+`https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-01-28`
 
-![](images/2024-groundhog-github.png){border="5px solid"}
+![](images/2025-water-security-github.png){border="5px solid"}
 

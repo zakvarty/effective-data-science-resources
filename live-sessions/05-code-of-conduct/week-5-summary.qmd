@@ -342,10 +342,10 @@ A journalist asks for access to the data, promising not to make the content publ
 countdown::countdown(7)
 ```
 
-# Optional: K-anonymisation walk-through
+# Optional: Privacy in data collection
 
 # Thank you for your time, attention and enthusiasm! 
 
 Any final feedback would be much appreciated 
 
-`menti.com`: `2546 5388` 
+`menti.com`: `5610 7041` 

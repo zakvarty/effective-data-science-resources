@@ -3,7 +3,7 @@ title: "Live Session 2: Getting data from unusual sources"
 author: "Zak Varty"
 format: 
   html: 
-    embed-resources: true
+    self-contained: true
   pdf: default
 ---
 

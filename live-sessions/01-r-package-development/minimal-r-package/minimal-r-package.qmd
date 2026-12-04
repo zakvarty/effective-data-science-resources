@@ -5,7 +5,7 @@ format: html
 self-contained: true
 ---
 
-<!-- between years find and replace "eds2024" -->
+<!-- between years find and replace "eds2025" -->
 
 ```{r setup, echo=FALSE}
 #source("assets/pad_with_NAs.R")
@@ -99,10 +99,10 @@ Since packages group code, the package name should describe the group in some wa
   - Colours: `rColourBrewer`, `PrettyCols`, `wesanderson`
   - Data/Analysis type: `lubridate`, `sp`, `spatstat`, `ismev`
 
-I'll follow the inspiration of `{ismev}` and name my minimal package `eds2024`. 
+I'll follow the inspiration of `{ismev}` and name my minimal package `eds2025`. 
 
 ```{r, eval=FALSE, echo=TRUE, filename="Console"}
-usethis::create_package(path = "~/Work/teaching/00-effective-data-science/eds2024")
+usethis::create_package(path = "~/Work/teaching/00-effective-data-science/eds2025")
 ```
 
 This will 
@@ -115,8 +115,8 @@ This will
 It will also output something like the following in the console:
 
 ```{r, eval=FALSE, echo=TRUE, filename="Console"}
-✔ Creating '/Users/zakvarty/Work/teaching/00-effective-data-science/eds2024/'
-✔ Setting active project to '/Users/zakvarty/Work/teaching/00-effective-data-science/eds2024/'
+✔ Creating '/Users/zakvarty/Work/teaching/00-effective-data-science/eds2025/'
+✔ Setting active project to '/Users/zakvarty/Work/teaching/00-effective-data-science/eds2025/'
 ✔ Creating 'R/'
 ✔ Writing 'DESCRIPTION'Package: eds
 Title: What the Package Does (One Line, Title Case)
@@ -130,14 +130,14 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.2.3
 ✔ Writing 'NAMESPACE'
-✔ Writing 'eds2024.Rproj'
-✔ Adding '^eds2024\\.Rproj$' to '.Rbuildignore'
+✔ Writing 'eds2025.Rproj'
+✔ Adding '^eds2025\\.Rproj$' to '.Rbuildignore'
 ✔ Adding '.Rproj.user' to '.gitignore'
 ✔ Adding '^\\.Rproj\\.user$' to '.Rbuildignore'
-✔ Opening '/Users/zakvarty/Work/teaching/00-effective-data-science/eds2024/' in new RStudio session
+✔ Opening '/Users/zakvarty/Work/teaching/00-effective-data-science/eds2025/' in new RStudio session
 ✔ Setting active project to '<no active project>'
-> usethis::create_package(path = "~/Work/teaching/00-effective-data-science/eds2024/")
-✔ Setting active project to '/Users/zakvarty/Work/teaching/00-effective-data-science/eds2024/'Package: eds2024
+> usethis::create_package(path = "~/Work/teaching/00-effective-data-science/eds2025/")
+✔ Setting active project to '/Users/zakvarty/Work/teaching/00-effective-data-science/eds2025/'Package: eds2025
 Title: What the Package Does (One Line, Title Case)
 Version: 0.0.0.9000
 Authors@R (parsed):
@@ -170,7 +170,7 @@ We will see a lot of output as the function works its way through over 50 differ
 
 ```{r, eval=FALSE, echo=TRUE, filename="Console"}
 ...
-── R CMD check results ───────────────────────────────── eds2024 0.0.0.9000 ────
+── R CMD check results ───────────────────────────────── eds2025 0.0.0.9000 ────
 Duration: 5.3s
 
 ❯ checking DESCRIPTION meta-information ... WARNING
@@ -191,7 +191,7 @@ usethis::use_mit_license(copyright_holder = "Zak Varty")
 ```
 
 ```{r, eval=FALSE, echo=TRUE, filename="Console"}
-✔ Setting active project to '/Users/zakvarty/Work/teaching/00-effective-data-science/eds2024/'
+✔ Setting active project to '/Users/zakvarty/Work/teaching/00-effective-data-science/eds2025/'
 ✔ Setting License field in DESCRIPTION to 'MIT + file LICENSE'
 ✔ Writing 'LICENSE'
 ✔ Writing 'LICENSE.md'
@@ -201,7 +201,7 @@ usethis::use_mit_license(copyright_holder = "Zak Varty")
 Our DESCRIPTION file should now look something like this. 
 
 ```{r, echo=TRUE, eval=FALSE, filename="DESCRIPTION"}
-Package: eds2024
+Package: eds2025
 Title: What the Package Does (One Line, Title Case)
 Version: 0.0.0.9000
 Authors@R: 
@@ -220,8 +220,8 @@ While we are here we can fill out a few additional details. Where the template u
 The package `Title` should be short and in title case, while the package `Description` can be more detailed (a single paragraph) and split over multiple lines. Anything beyond the first line should be indented with four spaces (_note:_ four spaces != 1 tab).
 
 ```{r, echo=TRUE, eval=FALSE, filename="DESCRIPTION"}
-Package: eds2024
-Title: Helper Functions for Effective Data Science 2023-24
+Package: eds2025
+Title: Helper Functions for Effective Data Science 2024-25
 Version: 0.0.0.9000
 Authors@R: 
     person(
@@ -230,7 +230,7 @@ Authors@R:
     email = "z.varty@imperial.ac.uk",
     role = c("aut", "cre"))
 Description: A minimal example R package created during the first lives session 
-    of Effective Data Science 2023-24. This countains a simple function to 
+    of Effective Data Science 2024-25. This countains a simple function to 
     calculate a moving average.
 License: MIT + file LICENSE
 Encoding: UTF-8
@@ -253,7 +253,7 @@ devtools::check()
 ✔  checking for detritus in the temp directory
    
    
-── R CMD check results ─────────────────────────────────────── eds2024 0.0.0.9000 ────
+── R CMD check results ─────────────────────────────────────── eds2025 0.0.0.9000 ────
 Duration: 5.5s
 
 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
@@ -271,7 +271,7 @@ pad_with_NAs <- function(x, n_left, n_right){
 }
 ```
 
-To add this function to `eds`, we save it within the `R/` directory. Until your package becomes large, it is good form to save each function in its own R file, named after the function. If the package becomes large, you can then think about refactoring your code to have one script for each family or group of functions. 
+To add this function to `{eds2025}`, we save it within the `R/` directory. Until your package becomes large, it is good form to save each function in its own R file, named after the function. If the package becomes large, you can then think about _refactoring_ your code to have one script for each family or group of functions. 
 
 We can create `R/pad_with_NAs.R` manually, or with a helper function from `{usethis}`. The helper function is useful because it will either open an existing R file or create one if it does not yet exist. 
 
@@ -292,11 +292,11 @@ pad_with_NAs <- function(x, n_left, n_right){
 ##  Try it out
 To try out our padding function, we need to make it available in our current R session. One way we could do this is to call `source(R/pad_with_NAs.R)`. This doesn't match with our experience of loading a package though - it would make `pad_with_NAs()` appear in our global environment pane. 
 
-Instead, we can load all functions from the package using `load_all()`. This simulates the process of building, installing and loading `{eds}`, but is much faster than actually doing so. This speed difference becomes more and more beneficial as your package grows, allowing you to get an accurate sense of how users will experience your package even when you have functions that depend on each other or depend on functions from other packages.
+Instead, we can load all functions from the package using `load_all()`. This simulates the process of building, installing and loading `{eds2025}`, but is much faster than actually doing so. This speed difference becomes more and more beneficial as your package grows, allowing you to get an accurate sense of how users will experience your package even when you have functions that depend on each other or depend on functions from other packages.
 
 ```{r, echo=TRUE, eval=FALSE, filename="Console"}
 devtools::load_all()
-#ℹ Loading eds2024
+#ℹ Loading eds2025
 ```
 
 ```{r, echo=TRUE, filename="Console"}
@@ -367,16 +367,23 @@ This will allow you to preview the help file for `pad_with_NAs()`. I say preview
 
 ## Install your package 
 
-Now that we have a minimum viable package with a single function, let's install the eds package. We do this using `devtools::install()`. 
+Now that we have a minimum viable package with a single function, let's install the {eds2025} package. We do this using `devtools::install()`. 
 
 ```{r, echo=TRUE, eval=FALSE, filename="Console"}
 ?devtools::install()
 ```
 
-We can now load and use `{eds}` just like any other package. 
+We can now load and use `{eds2025}` just like any other package. ()
+
+```{r, echo = FALSE, eval=TRUE, message=FALSE}
+library(eds)
+```
+
+```{r, echo = TRUE, eval=FALSE, message=FALSE, filename="Console"}
+library(eds2025)
+```
 
 ```{r, echo = TRUE, eval=TRUE, message=FALSE, filename="Console"}
-library(eds)
 animals <- c("spider", "mouse","cat")
 pad_with_NAs(animals, n_left = 1,n_right = 0)
 ```
@@ -511,6 +518,8 @@ Instead, we have to take two steps.
 usethis::use_pipe()  # Creates R/utils-pipe.R and adds magrittr to DESCRIPTION
 devtools::document() # Adds the pipe to your package's NAMESPACE
 ```
+
+(or just just the base R pipe, `|>`, if your style guide allows it!)
 
 ## Adding Tests
 
@@ -709,7 +718,7 @@ To wrap up let's run one last check and install the package.
 
 ```{r, echo=TRUE, eval = FALSE, filename="Console"}
 devtools::check()
-# ─ R CMD check results ─────────────────────────────── eds2024 0.0.0.9000 ────
+# ─ R CMD check results ─────────────────────────────── eds2025 0.0.0.9000 ────
 # Duration: 12.1s
 #
 # 0 errors ✔ | 0 warnings ✔ | 0 notes ✔

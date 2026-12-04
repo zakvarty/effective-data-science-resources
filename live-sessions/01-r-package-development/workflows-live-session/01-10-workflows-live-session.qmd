@@ -100,12 +100,15 @@ countdown::countdown(5)
 > _I asked you to:_ Create your own project directory (or directories) for this course and its assignments.
 
 <!--`https://www.menti.com/alrej2iedgtr` --> <!-- 2023 -->
-https://www.menti.com/alwpncyvhrrs <!-- 2024 -->
+<!-- https://www.menti.com/alwpncyvhrrs 2024 -->
+<!-- https://www.menti.com/alcgxdq6d5nc 2025 -->
+
+> `https://www.menti.com` | Use code: `6183 3723`
 
 ::::{.columns}
 :::{.column width="30%"}
 
-![](images/mentimeter_qr_code_2024.png)
+![](images/mentimeter_qr_code_2025.png)
 :::
 :::{.column width=20%}
 :::
