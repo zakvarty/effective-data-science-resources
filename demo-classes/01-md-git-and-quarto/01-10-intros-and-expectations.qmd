@@ -62,7 +62,7 @@ Mix of lecture, lab and group discussion.
 ::::{.columns}
 :::{.column width="47%"}
 
-- __Mondays:__ Demo Sessions 
+- __Thursdays:__ Demo Sessions 
   - Interactive 
   - Demonstration focused
   - This week a bit of an exception.
@@ -83,11 +83,13 @@ Mix of lecture, lab and group discussion.
 
 ## How to get help?
 
-- [Ed Discussion Forum]()
+- [Ed Discussion Forum](https://edstem.org/us/courses/60763/discussion)
+  
+  - If asking about assessments, make post private or email. 
+  
+- __Drop in Sessions:__ Fridays 14:00-15:00, Huxley 711C.
 
-- __Drop in Sessions:__ Fridays 15:00-17:00, Huxley 711C.
-
-- __Office Hours:__ Mondays 15:00 - 16:00, Huxley 6M20.
+- __Project Support:__ TBC
 
 ## Asking for help reprex 
 
@@ -102,13 +104,14 @@ Self-contained, text file, as small & simple as possible. Consider a Gist.
 ### Assessment 1 (30%)
 
 - Similar to last year, reproducible data journalism task.
-- Week 6 (2024-02-12) Mon 09:00 - Fri 13:00
+- Week 4 (2025-01-27) Mon 09:00 - Fri 13:00
   
 ### Assessment 2 (70%)
 
 - Create a data product of your own devising.
-- Full details released in week 4, due after exam period. (2024-01-29 until 2024-05-15 at 13:00)
+- Official release in week 6, due after exam period. (2025-02-10 until 2025-05-14 at 13:00)
 
+- Details TBC
 
 # Introductions
 
@@ -136,12 +139,15 @@ Which have you heard of before?
 
 Which do you have experience of using? 
 
+> Join at menti.com | use code 7196 0021
 
 ## About Data Science - Menti
 
 What is data science to you and how does it relate to statistics?
 
 What do you hope to get out of a data science course?
+
+> Join at menti.com | use code 42500475
 
 ## What will we cover? 
 

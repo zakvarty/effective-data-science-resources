@@ -30,8 +30,8 @@ format:
 <br>
 
 > "For this assessment you will submit a piece of _reproducible data journalism_. This will be
-published in a new magazine, to be launched as a competitor to [New Scientist](https://www.newscientist.com/), and should
-follow the [style guidelines](https://design-system.economist.com/documents/CHARTstyleguide_20170505.pdf) of The Economist.
+published in a new magazine, to be launched as a competitor to [New Scientist](https://www.newscientist.com/) or [The Economist](https://www.economist.com/), and should
+follow the [style guidelines](https://policyviz.com/wp-content/uploads/2021/03/tdmn_graphics.pdf) of The Dallas Morning News.
 >
 > Your piece should be submitted as a file named `YOURCID-submission.pdf` and may take one
 of two forms:
@@ -112,7 +112,7 @@ A single, complex data visualisation (or series of simpler visualisations combin
 
 <br>
 
-> __Note 2:__ Your submitted article or infographic should be based on a data set published on [data is plural archive](https://www.data-is-plural.com/archive/) between `2023-08-02` and `2023-12-06`. Each student must use a distinct data set; you should register your your CID against your chosen dataset in [this spreadsheet](https://imperiallondon-my.sharepoint.com/:x:/g/personal/zvarty_ic_ac_uk/EWZfAI0UVwROlLdSCRvBamcBQTYfyna06NrVIjkNpSm98g).
+> __Note 2:__ Your submitted article or infographic should be based on a data set published on [data is plural archive](https://www.data-is-plural.com/archive/) between `2024-06-12` and `2024-12-11`. Each student must use a distinct data set; you should register your your CID against your chosen dataset in [this spreadsheet](https://imperiallondon-my.sharepoint.com/:x:/g/personal/zvarty_ic_ac_uk/EbyWwUjAn9JPnRcwmpNMrbEBk9-oGdMRju0vH8Q5eDPqpg?e=qctGop&nav=MTVfezk4OTdDNEQ5LUMzNUYtNDVDNi05NjVELUQxM0M5MkY4QTlCMX0).
 
 ## Advice for Picking a Data Set 
 
@@ -126,14 +126,14 @@ A single, complex data visualisation (or series of simpler visualisations combin
 - Think about how to tell a compelling story, this is easiest if the topic interests you. 
 :::
 
-## Examples from last year - Article & Visualisations
+## Previous Examples - Article & Visualisations
 
 ```{r}
 #| fig-align: center
 knitr::include_graphics("images/example-article-and-visualisations.png")
 ```
 
-## Examples from last year - Full Page Infographic
+## Previous Examples - Full Page Infographic
 
 ```{r}
 #| fig-align: center
@@ -141,7 +141,7 @@ knitr::include_graphics("images/example-infographic.png")
 ```
 
 
-## Examples from last year - Somewhere In-Between 
+## Previous Examples - Somewhere In-Between 
 
 ```{r}
 #| fig-align: center
@@ -155,7 +155,7 @@ knitr::include_graphics("images/example-inbetween.png")
 
 > You should submit two files in total for this assessment. 
 >
->These files should be submitted via the Imperial College VLE on Blackboard by _13:00 on Wednesday 21 Feb 2024_. Note that large files
+>These files should be submitted via the Imperial College VLE on Blackboard by _13:00 on Friday 15 February 2025_. Note that large files
 can take quite some time to upload. These files should be named:
 >
 > 1. `YOURCID-math70076-assessment-1.pdf`

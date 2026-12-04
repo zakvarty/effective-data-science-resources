@@ -1,0 +1,189 @@
+---
+title: "Privacy by Design in Data Storage"
+subtitle: "<br>$k$-anonymity"
+author: Zak Varty
+date: ""
+editor: source
+format:
+  revealjs:
+    theme: assets/eds-slides-theme.scss
+    logo: assets/EDS-logo.jpg
+    #bibliography: ../zv-talk-refs.bib
+    footer: "$k$-anonymity - Zak Varty"
+    menu: true
+    slide-number: true
+    show-slide-number: all # (all / print / speaker)
+    self-contained: true # (set to true before publishing html to web)
+    width: 1600 # default is 1050
+    height: 900 # default is 850
+    incremental: false
+#title-slide-attributes:
+    #data-background-color: "#555555"
+---
+
+# Privacy in Data Storage
+
+## Encryption 
+
+Once we have gone to the effort of collecting data we don't want to just leave it lying around for anyone to access. 
+
+::::{.columns}
+:::{.column width="50%"}
+
+$$ \text{Plain text} \overset{f}{\rightarrow} \text{Cipher Text}$$
+
+$$ \text{Cipher text} \overset{f^{-1}}{\rightarrow} \text{Plain Text}$$
+
+$$ f(\text{data}, \text{key})$$
+Many encryption schemes depending on the data to be encrypted and how the key is to be distributed. 
+:::
+:::{.column width="50%"}
+```{r encryption}
+#| echo: false
+#| fig-align: center
+#| out-width: "60%"
+knitr::include_graphics("images/encryption.png")
+```
+:::
+::::
+
+## Caesar Cipher 
+
+```{r caesar}
+#| echo: false
+#| fig-align: center
+#| out-width: "70%"
+knitr::include_graphics("images/caesar-cipher-zak.png")
+```
+
+. . .
+
+Have a go at decrypting the encrypted message f(?, 2 ) = JGNNQ YQTNF.
+
+. . . 
+
+What are some benefits and drawbacks of this encryption scheme?
+
+
+## K-anonymity {.incremental}
+
+What happens if someone gets access to the data? 
+
+<br> 
+
+- $k$-anonymity is a measure of privacy within a dataset. 
+
+- Given a set of predictor-outcome responses, each unique combination forms an _equivalence class_. 
+
+- The smallest equivalence class of a $k$-anonymous dataset is of size $k$.
+
+- Equivalently, each individual is indistinguishable from at least $k-1$ others.
+
+## Techniques to improve K-anonymity 
+
+> **pseudonymisation:** replacing externally identifiable details with project specific idenifier. [e.g. CID rather than name]
+
+> **aggregation:** Coarsening or combining predictor values. [e.g. % grades to letter grades, letter grades to degree classification]
+
+> **redaction:** removing or obscuring a predictor from a table. [e.g. removing phone number]
+
+> **partial-redaction:** obscuring specific parts of a predictor while keeping the rest visible. [e.g `SW7 2AZ` to `SW7 ***` or `*** 2AZ`]
+
+
+## K-anonymity Example 
+
+```{r k-anon-survey}
+#| echo: false
+#| fig-align: center
+#| out-width: "100%"
+knitr::include_graphics("images/k-anon-survey.png")
+```
+
+## K-anonymity confusion 
+
+Suppose we have tabular data in 'tidy' format, where rows correspond to individuals and columns correspond to measured attributes of those individuals. 
+
+Two different ways to consider $k$-anonymity: 
+
+- a table of predictors $X$ and vector/table of responses; 
+- a combined table of predictors and responses.
+
+Almost always clear from context but will further explore the worked example. 
+
+## K-anonymity Worked Example 
+
+```{r k-anon-example}
+#| echo: false
+#| fig-align: center
+knitr::include_graphics("images/k-anon-example.png")
+```
+
+
+## K-anonymity Your Turn
+
+I asked ChatGPT to generate 4-anonymous datasets but it hasn't done a good job.
+    
+- Establish the true value of k for your dataset.
+
+- Use pseudonymisation, aggregation, redaction and partial-redaction to make your dataset 4-anonymous.
+
+```{r}
+countdown::countdown(15)
+```
+
+## K-anonymity Feedback 
+
+- How did ChatGPT do?
+- How did you alter the anonymity level of your dataset?
+- What did you have to consider as you were doing this?
+
+
+## K-anonymity Drawbacks 
+
+What do you think some of the limitations of $k$-anonymity might be? 
+
+. . . 
+
+- Knowing what is important before analysis. 
+- Publishing multiple versions of the dataset. 
+- Can be checked easily but not implemented algorithmically.
+- External data attacks; Jane Doe, Latanya Sweeney. 
+
+## Data Storage - Summary 
+
+- Don't leave important data lying around unprotected. 
+- Choose a level of security appropriate to the sensitivity of the data.
+
+- Consider the consequences of someone gaining access to the data. 
+- Remember that your data does not live in isolation. 
+
+- $k$-anonymity not a good measure of privacy but an accessible starting point.
+
+
+# Wrapping up
+
+## Summary 
+
+Three things to remember from this week: 
+
+<br>
+
+1. Privacy can become compromised at all stages of the ML pipeline.
+
+<br>
+
+2. Core methods rely on some combination of localisation, encryption and noise.
+
+<br>
+
+3. As in life, you can't do anything useful without risk but you can minimise those risks.
+
+
+
+## Build Information {.smaller}
+
+```{r}
+pander::pander(sessionInfo())
+```
+
+## References
